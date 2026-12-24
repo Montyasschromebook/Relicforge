@@ -1,0 +1,6 @@
+{
+  "name": "Relic Forge",
+  "description": "An animated RNG weapon forging game with 50 weapons, 30 materials, 200 auras including indie game references, armor shop, promo creator, and Clash Royale style arena battles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

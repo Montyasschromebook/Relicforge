@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forge-bg: #080b10;
+  --color-forge-panel: #121720;
+  --color-forge-surface: #18202c;
+  --color-forge-gold: #e8b84b;
+  --color-forge-gold-bright: #f7d57c;
+  --color-forge-gold-dim: #9c7221;
+  --color-forge-crimson: #dc4b4b;
+  --color-forge-teal: #2dd4bf;
+  --color-forge-line: rgba(232, 184, 75, 0.2);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #080b10;
+  color: #f3ede0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080b10;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 184, 75, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 184, 75, 0.52);
+}
+
+/* Handcrafted forged-iron & brass plaque panel (no generic SaaS glassmorphism) */
+.forge-plate {
+  position: relative;
+  background:
+    radial-gradient(circle at 10px 10px, rgba(232, 184, 75, 0.34) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 10px) 10px, rgba(232, 184, 75, 0.34) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 10px calc(100% - 10px), rgba(232, 184, 75, 0.24) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), rgba(232, 184, 75, 0.24) 0 1.4px, transparent 1.8px),
+    linear-gradient(180deg, #171d28 0%, #10151d 55%, #0c1017 100%);
+  border: 1px solid rgba(232, 184, 75, 0.18);
+  border-top-color: rgba(247, 213, 124, 0.34);
+  border-bottom-color: rgba(0, 0, 0, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 173, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 12px 28px -12px rgba(0, 0, 0, 0.78);
+}
+
+/* Inset forged well for item slots, counters, and readouts */
+.forge-well {
+  background: linear-gradient(180deg, #090d13 0%, #0e131b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top-color: rgba(0, 0, 0, 0.75);
+  border-bottom-color: rgba(232, 184, 75, 0.14);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Beveled forged-iron header bar */
+.forge-topbar {
+  background:
+    linear-gradient(180deg, #171d27 0%, #0f141c 85%, #0a0e14 100%);
+  border-bottom: 1px solid rgba(232, 184, 75, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 173, 0.08),
+    0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle forged iron micro-texture overlay (zero-cost CSS compositing) */
+.forge-grain {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 240, 200, 0.012) 0px,
+      rgba(255, 240, 200, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.08) 0px,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Tactile beveled arcade buttons */
+.forge-btn-gold {
+  background: linear-gradient(180deg, #f5d276 0%, #e5b03e 54%, #c48e22 100%);
+  color: #100d07;
+  border: 1px solid #fae29f;
+  border-bottom-color: #7d5610;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.65),
+    0 4px 0 #704b0b,
+    0 10px 22px -6px rgba(232, 184, 75, 0.45);
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.forge-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.forge-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(125, 86, 16, 0.35),
+    0 1px 0 #704b0b,
+    0 3px 10px -4px rgba(232, 184, 75, 0.4);
+}
+.forge-btn-gold:disabled {
+  background: linear-gradient(180deg, #323946 0%, #242934 100%);
+  color: #7c8496;
+  border-color: #3f4756;
+  box-shadow: 0 3px 0 #141820;
+}
+
+.forge-btn-crimson {
+  background: linear-gradient(180deg, #ef6868 0%, #d93e3e 58%, #ab2727 100%);
+  color: #fff6f4;
+  border: 1px solid #f79d9d;
+  border-bottom-color: #6b1717;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 220, 0.42),
+    0 4px 0 #631313,
+    0 10px 20px -6px rgba(220, 75, 75, 0.45);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 120ms ease;
+}
+.forge-btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.forge-btn-crimson:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(80, 12, 12, 0.4),
+    0 1px 0 #631313;
+}
+
+.forge-btn-teal {
+  background: linear-gradient(180deg, #5cead6 0%, #20bfa9 58%, #138a7a 100%);
+  color: #061816;
+  border: 1px solid #9df7e8;
+  border-bottom-color: #0c594f;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 255, 249, 0.55),
+    0 4px 0 #0a4f46,
+    0 10px 20px -6px rgba(45, 212, 191, 0.42);
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.forge-btn-teal:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.forge-btn-teal:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0a4f46;
+}
+.forge-btn-teal:disabled {
+  background: linear-gradient(180deg, #273238 0%, #1c2429 100%);
+  color: #6d8187;
+  border-color: #36454c;
+  box-shadow: 0 3px 0 #101619;
+}
+
+.forge-btn-iron {
+  background: linear-gradient(180deg, #242c3b 0%, #181e29 100%);
+  color: #ece6d8;
+  border: 1px solid rgba(232, 184, 75, 0.22);
+  border-bottom-color: rgba(0, 0, 0, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 #090c11;
+  transition: transform 70ms ease, box-shadow 70ms ease, border-color 120ms ease, background 120ms ease;
+}
+.forge-btn-iron:hover:not(:disabled) {
+  border-color: rgba(232, 184, 75, 0.5);
+  background: linear-gradient(180deg, #2d3748 0%, #1e2533 100%);
+}
+.forge-btn-iron:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #090c11;
+}
+.forge-btn-iron:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.forge-stage-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(232, 184, 75, 0.42) 22%, rgba(232, 184, 75, 0.42) 78%, transparent 100%);
+}
+
+@keyframes forge-reveal-pop {
+  0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+  55% { opacity: 1; transform: scale(1.04) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes forge-anticipate {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-0.6deg); }
+  45% { transform: translate(2.5px, -1.5px) rotate(0.7deg); }
+  70% { transform: translate(-1.5px, -1px) rotate(-0.4deg); }
+}
+
+@keyframes forge-card-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-forge-float {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-forge-reveal {
+  animation: forge-reveal-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-forge-anticipate {
+  animation: forge-anticipate 120ms linear infinite;
+}
+
+.animate-forge-card-in {
+  animation: forge-card-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-forge-float,
+  .animate-forge-reveal,
+  .animate-forge-anticipate,
+  .animate-forge-card-in {
+    animation: none;
+  }
+}
